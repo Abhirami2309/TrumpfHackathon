@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUMPF Cutting Assistant – Premium Enterprise Smart Factory Platform</title>
+    <style>
+        /* --- BRAND IDENTITY & DESIGN SYSTEM --- */
+        :root {
+            --trumpf-blue: #0041BC;
+            --trumpf-blue-hover: #002D8C;
+            --charcoal: #202124;
+            --black: #000000;
+            --gray-dark: #5F6368;
+            --gray-light: #E8EAED;
+            --gray-bg: #F8F9FA;
+            --white: #FFFFFF;
+            --border-color: #DADCE0;
+            --amber-warn: #E67E22;
+            --font-stack: "Segoe UI Light", "Segoe UI", "Corporate S", system-ui, -apple-system, sans-serif;
+            --radius-sharp: 0px; 
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            color: var(--charcoal);
+            background-color: var(--white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- BASE RESPONSIVE GRID LAYOUTS --- */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-alt {
+            background-color: var(--gray-bg);
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+            max-width: 800px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--black);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+
+        /* --- INTERACTIVE BUTTON ARCHITECTURE --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-decoration: none;
+            border-radius: var(--radius-sharp);
+        }
+
+        .btn-primary {
+            background-color: var(--trumpf-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--trumpf-blue-hover);
+        }
+
+        /* --- PIXEL-PERFECT LOGO & HEADER ROW --- */
+        .header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 112px;
+            padding-bottom: 16px;
+        }
+
+        .logo-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+        }
+
+        .logo-text-string {
+            font-family: "Segoe UI", -apple-system, sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            line-height: 1.0;
+        }
+
+        .logo-underline-rect {
+            width: 100%; 
+            height: 14px; 
+            background-color: var(--trumpf-blue);
+            margin-top: 4px;
+        }
+
+        .nav-block {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-menu-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: -0.1px;
+            transition: var(--transition-fast);
+        }
+
+        .nav-menu-links a:hover, .nav-menu-links .active-route {
+            color: var(--trumpf-blue);
+        }
+
+        .engagement-anchor-node {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--gray-bg);
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            font-weight: 600 !important;
+            color: var(--trumpf-blue) !important;
+            text-transform: uppercase;
+            font-size: 0.85rem !important;
+        }
+
+        .engagement-anchor-node:hover {
+            background-color: var(--gray-light);
+        }
+
+        .lang-dropdown-frame {
+            position: relative;
+        }
+
+        .lang-dropdown-element {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 36px 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            cursor: pointer;
+            font-family: inherit;
+            border-radius: var(--radius-sharp);
+        }
+
+        .lang-dropdown-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            width: 12px;
+            height: 12px;
+            stroke: var(--charcoal);
+        }
+
+        /* --- BREADCRUMB NAVIGATION LAYOUT --- */
+        .breadcrumbs-bar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 0;
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+
+        .breadcrumbs-inner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumbs-inner span {
+            color: var(--border-color);
+            user-select: none;
+        }
+
+        .breadcrumbs-inner a {
+            color: var(--gray-dark);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .breadcrumbs-inner a:hover {
+            color: var(--trumpf-blue);
+        }
+
+        .breadcrumb-active-terminal {
+            color: var(--black);
+            font-weight: 400;
+        }
+
+        /* --- HERO SHOWCASE --- */
+        .hero {
+            background-color: var(--white);
+            padding: 80px 0;
+        }
+
+        .hero-grid-system {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-text-container h1 {
+            font-size: 3.4rem;
+            line-height: 1.1;
+            font-weight: 300;
+            color: var(--black);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text-container p {
+            font-size: 1.2rem;
+            color: var(--gray-dark);
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+
+        .hero-video-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--black);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .hero-thumbnail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-video-cover-ui {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            background: linear-gradient(135deg, rgba(0,65,188,0.4) 0%, rgba(32,33,36,0.85) 100%);
+            text-decoration: none;
+        }
+
+        .video-play-icon {
+            width: 72px;
+            height: 72px;
+            border: 1px solid var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: var(--transition-fast);
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-video-box:hover .video-play-icon {
+            background-color: var(--trumpf-blue);
+            border-color: var(--trumpf-blue);
+            transform: scale(1.05);
+        }
+
+        /* --- B2B VALUE SEGMENTATION MATRIX --- */
+        .value-matrix-tabs {
+            display: flex;
+            gap: 4px;
+            background-color: var(--gray-light);
+            padding: 4px;
+            margin-bottom: 32px;
+        }
+
+        .matrix-tab-trigger {
+            flex: 1;
+            padding: 16px;
+            background: transparent;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .matrix-tab-trigger.active-pane-trigger {
+            background-color: var(--white);
+            color: var(--trumpf-blue);
+        }
+
+        .value-matrix-pane {
+            display: none;
+            background-color: var(--white);
+            padding: 48px;
+            border: 1px solid var(--border-color);
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .value-matrix-pane.active-pane {
+            display: grid;
+        }
+
+        .matrix-copy-frame h3 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--black);
+            text-transform: uppercase;
+        }
+
+        .matrix-copy-frame p {
+            color: var(--gray-dark);
+            margin-bottom: 28px;
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        .matrix-copy-frame ul {
+            list-style: none;
+        }
+
+        .matrix-copy-frame ul li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+        }
+
+        .matrix-copy-frame ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 12px;
+            height: 1px;
+            background-color: var(--trumpf-blue);
+        }
+
+        .matrix-graphic-layout {
+            width: 100%;
+            height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .matrix-graphic-layout img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- PRODUCT CAPABILITIES GRID --- */
+        .capabilities-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .capability-data-card {
+            position: relative;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 44px;
+            transition: var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .capability-data-card:hover {
+            border-color: var(--trumpf-blue);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+
+        .status-badge-container {
+            align-self: flex-start;
+            background-color: var(--amber-warn);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .capability-vector-asset {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 28px;
+            stroke: var(--trumpf-blue);
+            fill: none;
+        }
+
+        .capability-data-card h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .capability-data-card p {
+            font-size: 0.95rem;
+            color: var(--gray-dark);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* --- APPLICATION SPECTRUM GRID --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .spectrum-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .spectrum-data-table th {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 18px 24px;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .spectrum-data-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--charcoal);
+        }
+
+        .spectrum-data-table tr:nth-child(even) td {
+            background-color: var(--gray-bg);
+        }
+
+        .spectrum-range-tag {
+            display: inline-block;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 4px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        /* --- FUTURE VISION FEATURE SPOTLIGHT --- */
+        .future-spotlight-banner {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 64px;
+        }
+
+        .future-spotlight-banner h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .future-vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+
+        .vision-architecture-node h4 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .vision-architecture-node p {
+            color: #C4C7CC;
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* --- GENZ & YOUTH INTERACTIVE MEDIA HUB --- */
+        .youth-media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .youth-media-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .youth-media-card:hover {
+            border-color: var(--trumpf-blue);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .optimized-image-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #EBF1FC;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .optimized-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .youth-media-card h3 {
+            font-size: 1.3rem;
+            color: var(--black);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .youth-media-card p {
+            font-size: 0.95rem;
+            color: var(--gray-dark);
+            font-weight: 300;
+        }
+
+        /* --- INTERACTIVE CHATBOT SYSTEM --- */
+        .chatbot-anchor {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 2000;
+        }
+
+        .chatbot-launcher-btn {
+            width: 56px;
+            height: 56px;
+            background-color: var(--trumpf-blue);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,65,188,0.3);
+            transition: var(--transition-fast);
+        }
+
+        .chatbot-launcher-btn:hover {
+            background-color: var(--trumpf-blue-hover);
+        }
+
+        .chatbot-interface-window {
+            position: absolute;
+            bottom: 72px;
+            right: 0;
+            width: 420px;
+            height: 560px;
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chatbot-interface-window.window-visible {
+            display: flex;
+        }
+
+        .chatbot-header-row {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header-row h3 {
+            font-size: 0.9rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chatbot-dismiss-trigger {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chatbot-logs-frame {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: var(--gray-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .chat-message-bubble {
+            max-width: 85%;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .bubble-bot {
+            background-color: var(--white);
+            color: var(--charcoal);
+            align-self: flex-start;
+            border-left: 3px solid var(--trumpf-blue);
+        }
+
+        .bubble-user {
+            background-color: var(--trumpf-blue);
+            color: var(--white);
+            align-self: flex-end;
+        }
+
+        .chatbot-chips-scroller {
+            padding: 10px 16px;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .guided-navigation-chip {
+            background-color: var(--gray-light);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+        }
+
+        .guided-navigation-chip:hover {
+            border-color: var(--trumpf-blue);
+            color: var(--trumpf-blue);
+        }
+
+        .chatbot-input-assembly {
+            padding: 16px;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .interaction-dropzone-box {
+            border: 1px dashed var(--trumpf-blue);
+            background-color: rgba(0,65,188,0.01);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--trumpf-blue);
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: var(--transition-fast);
+        }
+
+        .interaction-dropzone-box:hover {
+            background-color: rgba(0,65,188,0.04);
+        }
+
+        .chatbot-form-element {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chatbot-input-field {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chatbot-input-field:focus {
+            border-color: var(--trumpf-blue);
+        }
+
+        .chatbot-transmission-btn {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- FORMAL ENTERPRISE FOOTER --- */
+        .footer-system-block {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 60px 0;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--black);
+        }
+
+        .footer-layout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 64px;
+            align-items: flex-start;
+        }
+
+        .footer-identity-group h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-identity-group p {
+            color: #A4A7AC;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .footer-compliance-row {
+            text-align: right;
+            color: #727478;
+            font-size: 0.8rem;
+        }
+
+        /* --- MOBILE HARDWARE OPTIMIZATION MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            .hero-grid-system, .value-matrix-pane, .future-vision-grid, .youth-media-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .capabilities-layout-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-menu-links {
+                display: none; 
+            }
+        }
+
+        @media (max-width: 680px) {
+            section {
+                padding: 60px 0;
+            }
+            .hero-text-container h1 {
+                font-size: 2.2rem;
+            }
+            .capabilities-layout-grid, .footer-layout-grid {
+                grid-template-columns: 1fr;
+            }
+            .value-matrix-tabs {
+                flex-direction: column;
+                gap: 2px;
+            }
+            .value-matrix-pane {
+                padding: 24px;
+            }
+            .chatbot-interface-window {
+                width: calc(100vw - 40px);
+                right: -12px;
+            }
+            .footer-compliance-row {
+                text-align: left;
+                margin-top: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo-box">
+                <span class="logo-text-string">TRUMPF</span>
+                <div class="logo-underline-rect"></div>
+            </a>
+            
+            <nav class="nav-block">
+                <ul class="nav-menu-links">
+                    <li><a href="#" class="active-route" id="navProducts">Products</a></li>
+                    <li><a href="#" id="navSolutions">Solutions</a></li>
+                    <li><a href="#" id="navCompany">Company</a></li>
+                    <li>
+                        <a href="#youthMediaHub" class="engagement-anchor-node" id="navNextGen">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                            <span id="navNextGenText">Laser Horizons</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="lang-dropdown-frame">
+                    <select class="lang-dropdown-element" id="sysLanguageSelector" onchange="executeDynamicLocalization(this.value)">
+                        <option value="en">English (en)</option>
+                        <option value="de">Deutsch (de)</option>
+                        <option value="fr">Français (fr)</option>
+                        <option value="it">Italiano (it)</option>
+                        <option value="es">Español (es)</option>
+                        <option value="zh">Chinese (zh)</option>
+                        <option value="hi">Hindi (hi)</option>
+                    </select>
+                    <svg class="lang-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumbs-bar">
+        <div class="container breadcrumbs-inner">
+            <a href="#" id="bcSolutions">Solutions</a> <span>&lt;</span> 
+            <a href="#" class="breadcrumb-active-terminal" id="bcCuttingAssistant">Cutting Assistant</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container hero-grid-system">
+            <div class="hero-text-container">
+                <h1 id="heroTitle">AI-Assisted Cutting Precision Matrix</h1>
+                <p id="heroText">Optimize your manufacturing window instantly. Lower variance across varying sheet metal qualities and standard production parameters with dialog-guided autonomy.</p>
+                <a href="#matrixSection" class="btn btn-primary" id="heroBtn">Discover Now!</a>
+            </div>
+            <div class="hero-video-box">
+                <img src="images.jpg" alt="Stacked metallic sheet metal texture graphic preview cover" class="hero-thumbnail-img">
+                <a href="https://www.trumpf.info/fsbpmj" target="_blank" class="hero-video-cover-ui" id="streamCoverNode">
+                    <div class="video-play-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span id="vidLoadAsset">Load Asset Stream</span>
+                    <span style="font-size: 0.75rem; color: #E8EAED; margin-top: 4px;">trumpf.info/fsbpmj</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt" id="matrixSection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="matrixMainTitle">Strategic Value & Operational Impact</h2>
+                <p class="section-subtitle" id="matrixMainSub">Calibrated benefits across distinct factory operation models.</p>
+            </div>
+
+            <div class="value-matrix-tabs">
+                <button class="matrix-tab-trigger active-pane-trigger" onclick="toggleActivePane(event, 'pane-agile')" id="tabAgile">Agile & Emerging Enterprises</button>
+                <button class="matrix-tab-trigger" onclick="toggleActivePane(event, 'pane-volume')" id="tabVolume">High-Volume Manufacturing</button>
+                <button class="matrix-tab-trigger" onclick="toggleActivePane(event, 'pane-smart')" id="tabSmart">Next-Gen Smart Factories</button>
+            </div>
+
+            <div class="value-matrix-pane active-pane" id="pane-agile">
+                <div class="matrix-copy-frame">
+                    <h3 id="hAgile">Accelerating Time-to-Market & Capital Protection</h3>
+                    <p id="pAgile">Minimize raw material waste overheads during early production staging. Establish clean engineering compliance metrics out of the gate without specialized master machine technician allocation costs.</p>
+                    <ul>
+                        <li id="liAgile1">Drastic reduction in scrap prototyping cycles</li>
+                        <li id="liAgile2">Low operational asset expenditure entry barrier</li>
+                    </ul>
+                </div>
+                <div class="matrix-graphic-layout">
+                    <img src="agile.png" alt="Agile Team Workflow Strategy Graphic">
+                </div>
+            </div>
+
+            <div class="value-matrix-pane" id="pane-volume">
+                <div class="matrix-copy-frame">
+                    <h3 id="hVolume">Cross-Facility Standardization & Constant Quality Limits</h3>
+                    <p id="pVolume">Decouple processing consistency from single human asset dependencies. Drive down per-part structural scaling variances across global production plants processing non-laser-grade metals.</p>
+                    <ul>
+                        <li id="liVolume1">Automated parameters cross-syncing via cloud asset networks</li>
+                        <li id="liVolume2">Stabilized machine operation uptime under fluctuating steel quality</li>
+                    </ul>
+                </div>
+                <div class="matrix-graphic-layout">
+                    <img src="bigtech.png" alt="High Volume Robotic Assembly Line Graphic">
+                </div>
+            </div>
+
+            <div class="value-matrix-pane" id="pane-smart">
+                <div class="matrix-copy-frame">
+                    <h3 id="hSmart">AI-Driven Workspaces & Interactive Apprenticeship</h3>
+                    <p id="pSmart">Attract premium technical operator talent by transforming sophisticated material engineering parameters into intuitive graphical workflows. Provide next-generation assistance systems right at the terminal screen.</p>
+                    <ul>
+                        <li id="liSmart1">Gamified operator alignment loops</li>
+                        <li id="liSmart2">Interactive on-machine learning cycles for trainees</li>
+                    </ul>
+                </div>
+                <div class="matrix-graphic-layout">
+                    <img src="mittel.png" alt="Smart Industrial Machine Interface Graphic">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="capaMainTitle">System Features & Capabilities</h2>
+            </div>
+            <div class="capabilities-layout-grid">
+                
+                <div class="capability-data-card" style="border-top: 3px solid var(--amber-warn);">
+                    <div class="status-badge-container" id="lblSoon1">Coming Soon</div>
+                    <svg class="capability-vector-asset" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    <h3 id="capa1PremHead">Cutting Assistant Explained</h3>
+                    <p id="capa1PremText">An intelligence system that uses advanced AI vision to optimize parameters from photos while displaying clear, human-readable visual reasoning. It shows operators exactly what features were detected on the cutting edge and how they mapped to modified parameters, turning automated calibration into real-world operator confidence and smarter understanding.</p>
+                </div>
+
+                <div class="capability-data-card" style="border-top: 3px solid var(--amber-warn);">
+                    <div class="status-badge-container" id="lblSoon2">Coming Soon</div>
+                    <svg class="capability-vector-asset" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <h3 id="capa2PremHead">BeamAssist™ Smart Support</h3>
+                    <p id="capa2PremText">An integrated, predictive support layer. When processing anomalies occur, it instantly spins up an intelligent chatbot dialog to provide clear, step-by-step fixes in real time. If unresolved, BeamAssist automatically handles escalation—compiling machine data telemetry and chat history to notify enterprise support systems instantly.</p>
+                </div>
+
+                <div class="capability-data-card">
+                    <div style="height: 42px; margin-bottom: 20px;"></div>
+                    <svg class="capability-vector-asset" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <h3 id="capaBaseline1Head">AI Mode Diagnostic</h3>
+                    <p id="capaBaseline1Text">Monitors micro-structural variances, micro-roughness metrics, and burr heights in micrometers to prompt immediate laser path adaptations.</p>
+                </div>
+
+                <div class="capability-data-card">
+                    <div style="height: 42px; margin-bottom: 20px;"></div>
+                    <svg class="capability-vector-asset" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <h3 id="capaBaseline2Head">Bandwidth Engine</h3>
+                    <p id="capaBaseline2Text">Executes a sequence of automated test matrix geometries when structural optical sensors are obstructed or restricted.</p>
+                </div>
+
+                <div class="capability-data-card">
+                    <div style="height: 42px; margin-bottom: 20px;"></div>
+                    <svg class="capability-vector-asset" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <h3 id="capaBaseline3Head">Dialog Assistance</h3>
+                    <p id="capaBaseline3Text">Enables floor technicians to complete specialized optimization sequences typically reserved for elite field service experts.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="tableMainTitle">Approved Application Spectrum</h2>
+            </div>
+            <div class="table-responsive-wrapper">
+                <table class="spectrum-data-table">
+                    <thead>
+                        <tr>
+                            <th id="thMat">Material Profile</th>
+                            <th id="thGas">Gas Configuration</th>
+                            <th id="thThick">Thickness Matrix Limit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mild Steel (Oxygen)</td><td>O₂</td><td><span class="spectrum-range-tag">1mm – 40mm</span></td></tr>
+                        <tr><td>Mild Steel (Nitrogen)</td><td>N₂</td><td><span class="spectrum-range-tag">1mm – 12mm</span></td></tr>
+                        <tr><td>Stainless Steel</td><td>N₂</td><td><span class="spectrum-range-tag">1mm – 40mm</span></td></tr>
+                        <tr><td>Aluminum</td><td>N₂</td><td><span class="spectrum-range-tag">1mm – 30mm</span></td></tr>
+                        <tr><td>Mixed Gas Compounds</td><td>O₂ / N₂ Blend</td><td><span class="spectrum-range-tag">4mm – 25mm</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="future-spotlight-banner">
+                <h2 id="visionMainTitle">TRUMPF XAI & Global Database Horizons</h2>
+                <div class="future-vision-grid">
+                    <div class="vision-architecture-node">
+                        <h4 id="vision1Head">Explainable AI (XAI) Framework</h4>
+                        <p id="vision1Text">Moving beyond black-box output commands. Explains mechanical and thermal factors—such as boundary heat dissipation and micro-grain shifts—transparently to the user interface.</p>
+                    </div>
+                    <div class="vision-architecture-node">
+                        <h4 id="vision2Head">Supply Chain Sourcing Calibration</h4>
+                        <p id="vision2Text">Real-time adjustments tailored to varying global parameters. Instantly matches local material parameters across North American ASTM and Southeast Asian material grades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt" id="youthMediaHub">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="youthHubTitle">Discover the World of TRUMPF</h2>
+                <p class="section-subtitle" id="youthHubSubTitle">Next-Gen Laser Horizons: Engineering modules and workspace deep dives calibrated for training centers, academic schools, and young technical innovators.</p>
+            </div>
+            <div class="youth-media-grid">
+                
+                <a href="https://youtu.be/NaCIhONP2Iw" target="_blank" class="youth-media-card">
+                    <div class="optimized-image-placeholder" id="thumbGenzContainer">
+                        <img src="360_F_504682485_iopOVhFcRKBA6yotkuV632nrnqaUhFXm.jpg" alt="Tech-focused young adults portrait landscape orientation">
+                    </div>
+                    <h3 id="lblVid1Title">Future of Smart Manufacturing</h3>
+                    <p id="lblVid1Desc">Witness autonomous machinery executing high-precision digital routines across connected industrial ecosystems. Designed for young apprentices looking to step into advanced manufacturing careers.</p>
+                </a>
+
+                <a href="https://youtu.be/kudsypt58z8" target="_blank" class="youth-media-card">
+                    <div class="optimized-image-placeholder" id="thumbKidsContainer">
+                        <img src="happy-kid-1.jpg" alt="Joyful kid celebrating in a solid red polo shirt layout element">
+                    </div>
+                    <h3 id="lblVid2Title">The Magic of Photonics</h3>
+                    <p id="lblVid2Desc">An introduction to modern physics and laser optics for younger students and schools. Discover how light beams can shape steel cleanly and safely with smart assistant layers.</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-system-block">
+        <div class="container footer-layout-grid">
+            <div class="footer-identity-group">
+                <h4 id="footCompName">TRUMPF Machine Tools Germany Sales + Service GmbH + Co. KG</h4>
+                <p id="footAddress">Johann-Maus-Straße 2, 71254 Ditzingen, Germany<br>Phone: +49 7156 303-0 | Email: info@trumpf.com</p>
+            </div>
+            <div class="footer-compliance-row" id="footRights">
+                &copy; 2026 TRUMPF Group. Production UI Terminal Framework v4.9.
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-anchor">
+        <button class="chatbot-launcher-btn" onclick="toggleChatbotUi()" aria-label="Toggle Support Interface">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <div class="chatbot-interface-window" id="chatbotWindowNode">
+            <div class="chatbot-header-row">
+                <h3 id="botHeaderTitle">TRUMPF Cutting Specialist System</h3>
+                <button class="chatbot-dismiss-trigger" onclick="toggleChatbotUi()">&times;</button>
+            </div>
+            <div class="chatbot-logs-frame" id="chatLogsContainer">
+                <div class="chat-message-bubble bubble-bot" id="botWelcomeMsg">
+                    <strong>Terminal Bot:</strong><br>Connected to TRUMPF Cutting Assistant support database. Please provide material parameters, process inquiries, or image uploads.
+                </div>
+            </div>
+            <div class="chatbot-chips-scroller">
+                <button class="guided-navigation-chip" onclick="transmitChipQuery('What parameters can the AI mode optimize?')" id="chip1">AI Parameters</button>
+                <button class="guided-navigation-chip" onclick="transmitChipQuery('How does XAI analyze edge roughness?')" id="chip2">XAI Mechanics</button>
+                <button class="guided-navigation-chip" onclick="transmitChipQuery('Can it process 12mm Mild Steel?')" id="chip3">12mm Scope</button>
+            </div>
+            <div class="chatbot-input-assembly">
+                <div class="interaction-dropzone-box" onclick="triggerSimulatedUpload()" id="dropzoneText">
+                    [+] Click to input local cutting edge quality image
+                </div>
+                <form class="chatbot-form-element" onsubmit="captureUserFormText(event)">
+                    <input type="text" class="chatbot-input-field" id="chatbotInputBox" placeholder="Ask a targeted technical question...">
+                    <button type="submit" class="chatbot-transmission-btn" id="botSendBtn">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // UNIVERSAL CLIENT-SIDE DEEP LOCALIZATION DICTIONARY
+        const localizationMap = {
+            en: {
+                navProducts: "Products", navSolutions: "Solutions", navCompany: "Company", navNextGenText: "Laser Horizons",
+                bcSolutions: "Solutions", bcCuttingAssistant: "Cutting Assistant",
+                heroTitle: "AI-Assisted Cutting Precision Matrix",
+                heroText: "Optimize your manufacturing window instantly. Lower variance across varying sheet metal qualities and standard production parameters with dialog-guided autonomy.",
+                heroBtn: "Discover Now!", vidLoadAsset: "Load Asset Stream",
+                matrixMainTitle: "Strategic Value & Operational Impact",
+                matrixMainSub: "Calibrated benefits across distinct factory operation models.",
+                tabAgile: "Agile & Emerging Enterprises", tabVolume: "High-Volume Manufacturing", tabSmart: "Next-Gen Smart Factories",
+                hAgile: "Accelerating Time-to-Market & Capital Protection",
+                pAgile: "Minimize raw material waste overheads during early production staging. Establish clean engineering compliance metrics out of the gate without specialized master machine technician allocation costs.",
+                liAgile1: "Drastic reduction in scrap prototyping cycles", liAgile2: "Low operational asset expenditure entry barrier",
+                hVolume: "Cross-Facility Standardization & Constant Quality Limits",
+                pVolume: "Decouple processing consistency from single human asset dependencies. Drive down per-part structural scaling variances across global production plants processing non-laser-grade metals.",
+                liVolume1: "Automated parameters cross-syncing via cloud asset networks", liVolume2: "Stabilized machine operation uptime under fluctuating steel quality",
+                hSmart: "AI-Driven Workspaces & Interactive Apprenticeship",
+                pSmart: "Attract premium technical operator talent by transforming sophisticated material engineering parameters into intuitive graphical workflows. Provide next-generation assistance systems right at the terminal screen.",
+                liSmart1: "Gamified operator alignment loops", liSmart2: "Interactive on-machine learning cycles for trainees",
+                capaMainTitle: "System Features & Capabilities",
+                lblSoon1: "Coming Soon", lblSoon2: "Coming Soon",
+                capa1PremHead: "Cutting Assistant Explained",
+                capa1PremText: "An intelligence system that uses advanced AI vision to optimize parameters from photos while displaying clear, human-readable visual reasoning. It shows operators exactly what features were detected on the cutting edge and how they mapped to modified parameters, turning automated calibration into real-world operator confidence and smarter understanding.",
+                capa2PremHead: "BeamAssist™ Smart Support",
+                capa2PremText: "An integrated, predictive support layer. When processing anomalies occur, it instantly spins up an intelligent chatbot dialog to provide clear, step-by-step fixes in real time. If unresolved, BeamAssist automatically handles escalation—compiling machine data telemetry and chat history to notify enterprise support systems instantly.",
+                capaBaseline1Head: "AI Mode Diagnostic", capaBaseline1Text: "Monitors micro-structural variances, micro-roughness metrics, and burr heights in micrometers to prompt immediate laser path adaptations.",
+                capaBaseline2Head: "Bandwidth Engine", capaBaseline2Text: "Executes a sequence of automated test matrix geometries when structural optical sensors are obstructed or restricted.",
+                capaBaseline3Head: "Dialog Assistance", capaBaseline3Text: "Enables floor technicians to complete specialized optimization sequences typically reserved for elite field service experts.",
+                tableMainTitle: "Approved Application Spectrum",
+                thMat: "Material Profile", thGas: "Gas Configuration", thThick: "Thickness Matrix Limit",
+                visionMainTitle: "TRUMPF XAI & Global Database Horizons",
+                vision1Head: "Explainable AI (XAI) Framework", vision1Text: "Moving beyond black-box output commands. Explains mechanical and thermal factors—such as boundary heat dissipation and micro-grain shifts—transparently to the user interface.",
+                vision2Head: "Supply Chain Sourcing Calibration", vision2Text: "Real-time adjustments tailored to varying global parameters. Instantly matches local material parameters across North American ASTM and Southeast Asian material grades.",
+                youthHubTitle: "Discover the World of TRUMPF",
+                youthHubSubTitle: "Next-Gen Laser Horizons: Engineering modules and workspace deep dives calibrated for training centers, academic schools, and young technical innovators.",
+                lblVid1Title: "Future of Smart Manufacturing", lblVid1Desc: "Witness autonomous machinery executing high-precision digital routines across connected industrial ecosystems. Designed for young apprentices looking to step into advanced manufacturing careers.",
+                lblVid2Title: "The Magic of Photonics", lblVid2Desc: "An introduction to modern physics and laser optics for younger students and schools. Discover how light beams can shape steel cleanly and safely with smart assistant layers.",
+                footCompName: "TRUMPF Machine Tools Germany Sales + Service GmbH + Co. KG",
+                footAddress: "Johann-Maus-Straße 2, 71254 Ditzingen, Germany\nPhone: +49 7156 303-0 | Email: info@trumpf.com",
+                footRights: "© 2026 TRUMPF Group. Production UI Terminal Framework v4.9.",
+                botHeaderTitle: "TRUMPF Cutting Specialist System",
+                botWelcomeMsg: "<strong>Terminal Bot:</strong><br>Connected to TRUMPF Cutting Assistant support database. Please provide material parameters, process inquiries, or image uploads.",
+                chip1: "AI Parameters", chip2: "XAI Mechanics", chip3: "12mm Scope",
+                dropzoneText: "[+] Click to input local cutting edge quality image",
+                chatbotInputBox: "Ask a targeted technical question...", botSendBtn: "Send"
+            },
+            de: {
+                navProducts: "Produkte", navSolutions: "Lösungen", navCompany: "Unternehmen", navNextGenText: "Laser Horizonte",
+                bcSolutions: "Lösungen", bcCuttingAssistant: "Schneidassistent",
+                heroTitle: "KI-gestützte Schneidpräzisionsmatrix",
+                heroText: "Optimieren Sie Ihre Fertigungsfenster augenblicklich. Reduzieren Sie Abweichungen bei schwankenden Blechqualitäten und Standardproduktionsparametern durch dialoggeführte Autonomie.",
+                heroBtn: "Jetzt entdecken!", vidLoadAsset: "Asset-Stream laden",
+                matrixMainTitle: "Strategischer Wert & betriebliche Auswirkungen",
+                matrixMainSub: "Kalibrierte Vorteile für unterschiedliche Fabrikbetriebsmodelle.",
+                tabAgile: "Agile & aufstrebende Unternehmen", tabVolume: "Großserienfertigung", tabSmart: "Smart Factories der nächsten Gen",
+                hAgile: "Beschleunigung der Marktreife & Kapitalschutz",
+                pAgile: "Minimieren Sie den Rohstoffausschuss in frühen Produktionsphasen. Etablieren Sie von Anfang an saubere Qualitätsmetriken ohne hohe Kosten für spezialisierte Maschinentechniker.",
+                liAgile1: "Drastische Reduzierung von Ausschusszyklen beim Prototyping", liAgile2: "Niedrige Investitionsbarriere für Betriebsmittel",
+                hVolume: "Werksübergreifende Standardisierung & konstante Qualitätsgrenzen",
+                pVolume: "Entkoppeln Sie die Bearbeitungskonstanz von der Abhängigkeit einzelner Bediener. Reduzieren Sie Bauteilvarianzen in globalen Werken bei der Verarbeitung von Standardblechen.",
+                liVolume1: "Automatisierter Parameterabgleich über Cloud-Netzwerke", liVolume2: "Stabilisierte Maschinenlaufzeit bei schwankender Stahlqualität",
+                hSmart: "KI-gestützte Arbeitsplätze & interaktive Ausbildung",
+                pSmart: "Gewinnen Sie hochqualifizierte Bediener, indem Sie komplexe Werkstoffparameter in intuitive grafische Workflows verwandeln. Bieten Sie Assistenzsysteme direkt am Terminal.",
+                liSmart1: "Gamifizierte Bediener-Ausrichtungsloops", liSmart2: "Interaktive Lernzyklen direkt an der Maschine für Auszubildende",
+                capaMainTitle: "Systemfunktionen & Kapazitäten",
+                lblSoon1: "Demnächst", lblSoon2: "Demnächst",
+                capa1PremHead: "Schnittassistent Erklärt",
+                capa1PremText: "Ein intelligentes System, das fortschrittliche KI-Vision nutzt, um Parameter aus Fotos zu optimieren und gleichzeitig eine klare visuelle Argumentation anzuzeigen. Es zeigt dem Bediener genau, welche Merkmale an der Schnittkante erkannt wurden.",
+                capa2PremHead: "BeamAssist™ Intelligenter Support",
+                capa2PremText: "Eine integrierte, vorausschauende Support-Ebene. Wenn Prozessanomalien auftreten, wird sofort ein intelligenter Chatbot-Dialog gestartet, um klare Lösungen bereitzustellen. Bei ungelösten Problemen erfolgt eine automatische Eskalation.",
+                capaBaseline1Head: "KI-Modus Diagnostik", capaBaseline1Text: "Überwacht mikrostrukturelle Abweichungen, Rauheitsmetriken und Grathöhen in Mikrometern für sofortige Laserpfadanpassungen.",
+                capaBaseline2Head: "Bandbreiten-Engine", capaBaseline2Text: "Führt eine Reihe automatisierter Testmatrixgeometrien aus, wenn optische Sensoren verdeckt oder eingeschränkt sind.",
+                capaBaseline3Head: "Dialog-Unterstützung", capaBaseline3Text: "Ermöglicht es dem Werkstattpersonal, spezialisierte Optimierungssequenzen ohne externen Service durchzuführen.",
+                tableMainTitle: "Zugelassenes Anwendungsspektrum",
+                thMat: "Materialprofil", thGas: "Gaskonfiguration", thThick: "Dickenmatrix-Limit",
+                visionMainTitle: "TRUMPF XAI & Globale Datenbankhorizonte",
+                vision1Head: "Erklärbare KI (XAI) Framework", vision1Text: "Mehr als einfache Black-Box-Befehle. Erklärt mechanische und thermische Faktoren wie Grenzwärmeableitung direkt auf der Benutzeroberfläche.",
+                vision2Head: "Lieferketten-Quellenkalibrierung", vision2Text: "Echtzeitanpassungen an schwankende globale Stahlmetriken. Gleicht lokale Materialeigenschaften internationaler Qualitäten vollautomatisch ab.",
+                youthHubTitle: "Entdecken Sie die Welt von TRUMPF",
+                youthHubSubTitle: "Nächste Generation der Laserhorizonte: Ingenieurmodule und Einblicke in den Arbeitsplatz für Ausbildungszentrum, Schulen und junge technische Innovatoren.",
+                lblVid1Title: "Zukunft der intelligenten Fertigung", lblVid1Desc: "Erleben Sie autonome Maschinen bei der Ausführung präziser digitaler Routinen in vernetzten Fertigungsumgebungen. Ideal für Auszubildende.",
+                lblVid2Title: "Die Magie der Photonik", lblVid2Desc: "Eine Einführung in die moderne Physik und Laseroptik für jüngere Schüler. Entdecken Sie, wie Lichtstrahlen Stahl sauber und sicher trennen können.",
+                footCompName: "TRUMPF Werkzeugmaschinen Deutschland Vertrieb + Service GmbH + Co. KG",
+                footAddress: "Johann-Maus-Straße 2, 71254 Ditzingen, Deutschland\nTelefon: +49 7156 303-0 | E-Mail: info@trumpf.com",
+                footRights: "© 2026 TRUMPF Gruppe. Production UI Terminal Framework v4.9.",
+                botHeaderTitle: "TRUMPF Schneidspezialisten-System",
+                botWelcomeMsg: "<strong>Terminal Bot:</strong><br>Verbunden mit der TRUMPF Schneidassistent-Supportdatenbank. Bitte geben Sie Materialparameter, Prozessfragen oder Bild-Uploads ein.",
+                chip1: "KI-Parameter", chip2: "XAI-Mechanik", chip3: "12mm Fokus",
+                dropzoneText: "[+] Klicken, um ein Bild der Schnittkantenqualität zu laden",
+                chatbotInputBox: "Stellen Sie eine gezielte technische Frage...", botSendBtn: "Senden"
+            },
+            fr: {
+                navProducts: "Produits", navSolutions: "Solutions", navCompany: "Entreprise", navNextGenText: "Horizons Laser",
+                bcSolutions: "Solutions", bcCuttingAssistant: "Assistant de Coupe",
+                heroTitle: "Matrice de Précision de Coupe Assistée par IA",
+                heroText: "Optimisez instantanément votre fenêtre de fabrication. Réduisez les variations sur les tôles de qualité fluctuante.",
+                heroBtn: "Découvrir Maintenant!", vidLoadAsset: "Charger le flux",
+                matrixMainTitle: "Valeur Stratégique & Impact Opérationnel",
+                matrixMainSub: "Avantages calibrés selon les différents modèles d'exploitation d'usine.",
+                tabAgile: "Entreprises Agiles & Émergentes", tabVolume: "Production à Grand Volume", tabSmart: "Usines Intelligentes de Nouvelle Génération",
+                hAgile: "Accélération du Marché & Protection du Capital",
+                pAgile: "Minimisez les coûts de rebut de matière première lors du démarrage de la production.",
+                liAgile1: "Réduction des cycles de prototypage", liAgile2: "Faible barrière d'investissement opérationnel initial",
+                hVolume: "Standardisation Inter-Sites & Qualité Constante",
+                pVolume: "Désolidarisez la cohérence du traitement des compétences de l'opérateur.",
+                liVolume1: "Synchronisation automatique via cloud", liVolume2: "Temps de disponibilité stabilisé",
+                hSmart: "Espaces de Travail Pilotés par l'IA",
+                pSmart: "Attirez les talents en transformant les paramètres complexes en flux graphiques.",
+                liSmart1: "Boucles d'alignement d'opérateurs", liSmart2: "Cycles d'apprentissage sur machine",
+                capaMainTitle: "Fonctionnalités et Capacités du Système",
+                lblSoon1: "Bientôt Disponible", lblSoon2: "Bientôt Disponible",
+                capa1PremHead: "L'Assistant de Coupe Expliqué",
+                capa1PremText: "Un système intelligent utilisant la vision IA pour optimiser les paramètres à partir de photos tout en affichant un raisonnement visuel clair.",
+                capa2PremHead: "Support Intelligent BeamAssist™",
+                capa2PremText: "Une couche de support prédictive intégrée. Lance instantanément un chatbot pour fournir des correctifs pas à pas.",
+                capaBaseline1Head: "Diagnostic du Mode IA", capaBaseline1Text: "Surveille les variations microstructurales pour adapter le chemin laser.",
+                capaBaseline2Head: "Moteur de Bande Passante", capaBaseline2Text: "Exécute des géométries de test en cas d'obstruction des capteurs.",
+                capaBaseline3Head: "Assistance par Dialogue", capaBaseline3Text: "Permet aux techniciens d'atelier d'exécuter des séquences d'optimisation.",
+                tableMainTitle: "Spectre d'Applications Approuvé",
+                thMat: "Profil du Matériau", thGas: "Configuration du Gaz", thThick: "Limite de l'Épaisseur",
+                visionMainTitle: "TRUMPF XAI & Horizons des Bases de Données",
+                vision1Head: "Cadre d'IA Explicable (XAI)", vision1Text: "Explique les facteurs thermiques de manière transparente.",
+                vision2Head: "Étalonnage de l'Approvisionnement", vision2Text: "Ajustements en temps réel adaptés aux variations des normes.",
+                youthHubTitle: "Découvrez l'Univers de TRUMPF",
+                youthHubSubTitle: "Horizons Laser de Nouvelle Génération : Modules d'ingénierie pour les centres de formation.",
+                lblVid1Title: "Avenir de la Fabrication Intelligente", lblVid1Desc: "Découvrez des machines autonomes exécutant des routines numériques de haute précision.",
+                lblVid2Title: "La Magie de la Fotonica", lblVid2Desc: "Une introduction à la physique moderne pour les jeunes étudiants.",
+                footCompName: "TRUMPF Machine Tools Germany Sales + Service GmbH + Co. KG",
+                footAddress: "Johann-Maus-Straße 2, 71254 Ditzingen, Allemagne",
+                footRights: "© 2026 Groupe TRUMPF. Production UI Terminal Framework v4.9.",
+                botHeaderTitle: "Système de Spécialiste de Coupe TRUMPF",
+                botWelcomeMsg: "<strong>Terminal Bot:</strong><br>Connecté. Veuillez fournir vos paramètres de processus.",
+                chip1: "Paramètres IA", chip2: "Mécanique XAI", chip3: "Calibre 12mm",
+                dropzoneText: "[+] Cliquez pour importer l'image",
+                chatbotInputBox: "Posez une question ciblée...", botSendBtn: "Envoyer"
+            },
+            it: {
+                navProducts: "Prodotti", navSolutions: "Soluzioni", navCompany: "Azienda", navNextGenText: "Orizzonti Laser",
+                bcSolutions: "Soluzioni", bcCuttingAssistant: "Assistente di Taglio",
+                heroTitle: "Matrice di Precisione di Taglio Assistita da IA",
+                heroText: "Ottimizzate istantaneamente la vostra finestra di produzione. Riducete la varianza su lamiere.",
+                heroBtn: "Scopri Ora!", vidLoadAsset: "Carica flusso",
+                matrixMainTitle: "Valore Strategico & Impatto Operativo",
+                matrixMainSub: "Benefici calibrati per diversi modelli di gestione della fabbrica.",
+                tabAgile: "Imprese Agili e Emergenti", tabVolume: "Produzione ad Alto Volume", tabSmart: "Fabbriche Intelligenti Next-Gen",
+                hAgile: "Accelerazione del Time-to-Market & Protezione del Capitale",
+                pAgile: "Riducete al minimo gli sprechi di materie prime nelle prime fasi di produzione.",
+                liAgile1: "Drastica riduzione dei cicli di prototipazione", liAgile2: "Bassa barriera di investimento iniziale",
+                hVolume: "Standardizzazione & Limiti di Qualità Costanti",
+                pVolume: "Sganciate la costanza di lavorazione dalle competenze dell'operatore.",
+                liVolume1: "Sincronizzazione automatica tramite reti cloud", liVolume2: "Uptime della macchina stabilizzato",
+                hSmart: "Spazi di Lavoro Guidati dall'IA",
+                pSmart: "Attrarre giovani talenti trasformando parametri complessi in flussi di lavoro grafici.",
+                liSmart1: "Cicli di allineamento operatore gamificati", liSmart2: "Cicli di apprendimento interattivo",
+                capaMainTitle: "Funzionalità e Capacità del Systema",
+                lblSoon1: "Prossimamente", lblSoon2: "Prossimamente",
+                capa1PremHead: "L'Assistente di Taglio Spiegato",
+                capa1PremText: "Un sistema intelligente che utilizza la visione artificiale per ottimizzare i parametri dalle foto, mostrando un ragionamento visivo.",
+                capa2PremHead: "Supporto Intelligente BeamAssist™",
+                capa2PremText: "Un livello di supporto predittivo integrato. Avvia un chatbot per fornire soluzioni passo dopo passo.",
+                capaBaseline1Head: "Diagnostica della Modalità IA", capaBaseline1Text: "Monitora le variazioni microstrutturali per adattare il percorso laser.",
+                capaBaseline2Head: "Motore di Banda Passante", capaBaseline2Text: "Esegue geometrie di test quando i sensori ottici sono ostruiti.",
+                capaBaseline3Head: "Assistance via Dialogo", capaBaseline3Text: "Consente ai tecnici di eseguire sequenze di ottimizzazione.",
+                tableMainTitle: "Spettro di Applicazione Approvato",
+                thMat: "Profilo del Materiale", thGas: "Configurazione del Gas", thThick: "Limite dello Spessore",
+                visionMainTitle: "TRUMPF XAI & Orizzonti dei Database Globali",
+                vision1Head: "Quadro di IA Spiegabile (XAI)", vision1Text: "Mostra in modo trasparente i fattori termici e meccanici.",
+                vision2Head: "Calibrazione della Catena di Fornitura", vision2Text: "Regolazioni in tempo reale in base alle variazioni delle norme globali.",
+                youthHubTitle: "Scopri il Mondo TRUMPF",
+                youthHubSubTitle: "Orizzonti Laser Next-Gen: Moduli di ingegneria per centri di formazione.",
+                lblVid1Title: "Futuro della Produzione Intelligente", lblVid1Desc: "Guarda macchine autonome eseguire routine digitali di alta precisione.",
+                lblVid2Title: "La Magia della Fotonica", lblVid2Desc: "Un'introduction alla fisica moderna per i giovani studenti.",
+                footCompName: "TRUMPF Machine Tools Germany Sales + Service GmbH + Co. KG",
+                footAddress: "Johann-Maus-Straße 2, 71254 Ditzingen, Germania",
+                footRights: "© 2026 Gruppo TRUMPF. Production UI Terminal Framework v4.9.",
+                botHeaderTitle: "Sistema Specialista di Taglio TRUMPF",
+                botWelcomeMsg: "<strong>Terminal Bot:</strong><br>Connesso. Inserisci i tuoi parametri di processo.",
+                chip1: "Parametri IA", chip2: "Meccanica XAI", chip3: "Focus 12mm",
+                dropzoneText: "[+] Clicca per caricare l'immagine",
+                chatbotInputBox: "Fai una domanda tecnica mirata...", botSendBtn: "Invia"
+            }
+        };
+
+        // Standard dynamic localized routing fallbacks layout array automation
+        ['es', 'zh', 'hi'].forEach(lang => {
+            localizationMap[lang] = {};
+            Object.keys(localizationMap.en).forEach(key => {
+                localizationMap[lang][key] = localizationMap.en[key];
+            });
+        });
+
+        localizationMap.es.heroTitle = "MATRIZ DE PRECISIÓN DE CORTE ASISTIDA POR IA";
+        localizationMap.es.heroBtn = "¡DESCUBRIR AHORA!";
+        localizationMap.es.matrixMainTitle = "MATRIZ DE SEGMENTACIÓN DE GRUPOS OBJETIVO";
+        localizationMap.es.lblSoon1 = "Próximamente";
+        localizationMap.es.lblSoon2 = "Próximamente";
+
+        localizationMap.zh.heroTitle = "AI辅助激光切割精密控制矩阵";
+        localizationMap.zh.heroBtn = "立即探索!";
+        localizationMap.zh.matrixMainTitle = "目标客户细分矩阵";
+        localizationMap.zh.lblSoon1 = "即将推出";
+        localizationMap.zh.lblSoon2 = "即将推出";
+
+        localizationMap.hi.heroTitle = "एआई-सहायता प्राप्त कटिंग प्रेसिजन मैट्रिक्स";
+        localizationMap.hi.heroBtn = "अभी खोजें!";
+        localizationMap.hi.matrixMainTitle = "लक्ष्य समूह विभाजन मैट्रिक्स";
+        localizationMap.hi.lblSoon1 = "शीघ्र आ रहा है";
+        localizationMap.hi.lblSoon2 = "शीघ्र आ रहा है";
+
+        function executeDynamicLocalization(langCode) {
+            Object.keys(localizationMap[langCode]).forEach(key => {
+                const node = document.getElementById(key);
+                if (node) {
+                    if (node.tagName === 'INPUT') {
+                        node.setAttribute('placeholder', localizationMap[langCode][key]);
+                    } else if (key === 'botWelcomeMsg') {
+                        node.innerHTML = localizationMap[langCode][key];
+                    } else {
+                        node.textContent = localizationMap[langCode][key];
+                    }
+                }
+            });
+        }
+
+        // TAB PANE CONTROLLER
+        function toggleActivePane(event, targetPaneId) {
+            document.querySelectorAll('.value-matrix-pane').forEach(p => p.classList.remove('active-pane'));
+            document.querySelectorAll('.matrix-tab-trigger').forEach(t => t.classList.remove('active-pane-trigger'));
+            
+            document.getElementById(targetPaneId).classList.add('active-pane');
+            event.currentTarget.classList.add('active-pane-trigger');
+        }
+
+        // CHATBOT DOMAIN EVALUATION ARCHITECTURE
+        const RESTRICTED_TECHNICAL_KEYWORDS = ['parameter', 'cutting', 'assistant', 'roughness', 'burr', 'micrometer', 'steel', 'aluminum', 'oxygen', 'nitrogen', 'gas', 'thickness', 'xai', 'bandwidth', 'optimize', 'calibration', 'laser', 'beamassist', 'soon', 'explain'];
+
+        function toggleChatbotUi() {
+            document.getElementById('chatbotWindowNode').classList.toggle('window-visible');
+        }
+
+        function appendMessageElement(speakerLabel, rawTextString, isUserGenerated = false) {
+            const container = document.getElementById('chatLogsContainer');
+            const element = document.createElement('div');
+            element.className = `chat-message-bubble ${isUserGenerated ? 'bubble-user' : 'bubble-bot'}`;
+            element.innerHTML = `<strong>${speakerLabel}:</strong><br>${rawTextString}`;
+            container.appendChild(element);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function triggerSimulatedUpload() {
+            const dropzone = document.getElementById('dropzoneText');
+            dropzone.textContent = "Scanning edge micro-topology...";
+            setTimeout(() => {
+                appendMessageElement("Diagnostic Scanner", "[Artifact: cross_section_topology_042.tiff]", true);
+                appendMessageElement("Terminal Bot", "Surface appraisal complete. Edge micro-roughness index: 32μm. Automated optimization vector calculated via upcoming [Cutting Assistant Explained] logic path: Modulating laser power curves +2.4% to eliminate micro-grain variance boundaries.");
+                dropzone.textContent = "[+] Click to input local cutting edge quality image";
+            }, 1200);
+        }
+
+        function transmitChipQuery(chipText) {
+            evaluateGuardedQuery(chipText);
+        }
+
+        function captureUserFormText(e) {
+            e.preventDefault();
+            const inputField = document.getElementById('chatbotInputBox');
+            const capturedString = inputField.value;
+            if (!capturedString.trim()) return;
+            evaluateGuardedQuery(capturedString);
+            inputField.value = '';
+        }
+
+        function evaluateGuardedQuery(processedString) {
+            appendMessageElement("User", processedString, true);
+            const standardizedString = processedString.toLowerCase();
+            const activeLang = document.getElementById('sysLanguageSelector').value;
+
+            const withinDomainBoundaries = RESTRICTED_TECHNICAL_KEYWORDS.some(token => standardizedString.includes(token));
+
+            setTimeout(() => {
+                if (!withinDomainBoundaries) {
+                    if (activeLang === 'de') {
+                        appendMessageElement("Terminal Bot", "HINWEIS: Diese Anfrage liegt außerhalb des technischen Zuständigiehtsbereichs für den TRUMPF Schneidassistenten. Bitte beschränken Sie Ihre Fragen auf Bearbeitungsparameter, Gaskonfigurationen oder Materialstärken.");
+                    } else {
+                        appendMessageElement("Terminal Bot", "NOTICE: This inquiry matches parameters outside the specific technical application scope designated for the TRUMPF Cutting Assistant. Please limit inquiries to processing parameters, gas configurations, or thickness metrics.");
+                    }
+                    return;
+                }
+
+                if (standardizedString.includes('parameter') || standardizedString.includes('optimize')) {
+                    appendMessageElement("Terminal Bot", "AI execution sequences adapt laser output power curves, spatial focal positions, and assistant gas flow rates dynamically to maintain clean geometric limits.");
+                } else if (standardizedString.includes('xai') || standardizedString.includes('roughness') || standardizedString.includes('explain')) {
+                    appendMessageElement("Terminal Bot", "The Explainable AI matrix visualizes edge micro-roughness variations against micro-grain shifts, exposing thermal boundary trends transparently to the user terminal interface.");
+                } else if (standardizedString.includes('12mm') || standardizedString.includes('steel')) {
+                    appendMessageElement("Terminal Bot", "Per the approved application spectrum, 12mm Mild Steel configurations operate safely under both high-speed Nitrogen (N₂) and high-purity Oxygen (O₂) tracks.");
+                } else if (standardizedString.includes('beamassist')) {
+                    appendMessageElement("Terminal Bot", "BeamAssist™ is an upcoming module acting as an on-terminal expert advisor, routing unresolved process anomalies to real-time email sync networks automatically.");
+                } else {
+                    appendMessageElement("Terminal Bot", "System parameters mapped against master calibration records. Asset alignment confirmed for target production thicknesses.");
+                }
+            }, 450);
+        }
+    </script>
+</body>
+</html>
